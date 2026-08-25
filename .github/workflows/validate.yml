@@ -1,0 +1,42 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: measured, not imagined
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate manifests, skills, links and tools
+        run: node scripts/validate.mjs
+
+      - name: Scaffold both memories into a scratch venture
+        run: |
+          mkdir -p /tmp/scratch-venture && cd /tmp/scratch-venture
+          node "$GITHUB_WORKSPACE/skills/founder/tools/scaffold-venture.mjs" --name "CI Venture" --operator "CI"
+          node "$GITHUB_WORKSPACE/skills/bob-brain/tools/scaffold-bob-brain.mjs" --venture "CI Venture" --operator "CI"
+
+      - name: Re-run both — they must be idempotent
+        run: |
+          cd /tmp/scratch-venture
+          node "$GITHUB_WORKSPACE/skills/founder/tools/scaffold-venture.mjs" --name "CI Venture" --operator "CI" | tee a.log
+          node "$GITHUB_WORKSPACE/skills/bob-brain/tools/scaffold-bob-brain.mjs" --venture "CI Venture" --operator "CI" | tee b.log
+          grep -q "0 written" a.log || (echo "scaffold-venture.mjs overwrote something on re-run" && exit 1)
+          grep -q "0 written" b.log || (echo "scaffold-bob-brain.mjs overwrote something on re-run" && exit 1)
+
+      - name: Both AGENTS.md blocks must coexist
+        run: |
+          cd /tmp/scratch-venture
+          grep -q "## Venture (FOUNDER mode)" AGENTS.md || (echo "venture block missing" && exit 1)
+          grep -q "## Bob (identity + brain)" AGENTS.md || (echo "Bob block missing" && exit 1)
+          test -f Bob-brain/IDENTITY.md && test -f venture/THESIS.md

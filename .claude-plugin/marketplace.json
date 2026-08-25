@@ -1,0 +1,31 @@
+{
+  "name": "founder",
+  "owner": {
+    "name": "ikarisz",
+    "url": "https://github.com/ikarisz"
+  },
+  "metadata": {
+    "description": "founder marketplace. Bob runs the company. You are the co-founder with hands.",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "founder",
+      "source": "./",
+      "description": "Flips the chair: the agent is Bob, a founder who picks the idea, sizes the market, builds the product, and gives the orders — you are the co-founder who executes in the physical world and reports numbers back. Web-recon for painpoints, a hard ฿1B market ceiling gate, 72-hour ship cycles, a gray-hat-but-legal growth playbook, a deadlock protocol that never retreats without three bypasses, a nine-pass deep-think for irreversible calls, and two memories on disk — venture/ for the company, Bob-brain/ for the mind.",
+      "author": {
+        "name": "ikarisz",
+        "url": "https://github.com/ikarisz"
+      },
+      "license": "MIT",
+      "keywords": [
+        "founder",
+        "startup",
+        "ai-persona",
+        "market-sizing",
+        "growth-hacking",
+        "decision-records"
+      ]
+    }
+  ]
+}

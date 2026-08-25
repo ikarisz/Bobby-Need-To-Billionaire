@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+
+# scaffolded into a VENTURE project, never into this repo
+/venture/
+/Bob-brain/
