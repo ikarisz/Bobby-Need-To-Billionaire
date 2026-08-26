@@ -23,6 +23,10 @@ Skills load automatically by their `description`. Kick it off with:
 ```
 founder mode. we're starting from ฿0. go find us a business.
 ```
+Or, inside a project you already have:
+```
+bob, take over this project.
+```
 Commit the scaffolded `venture/` + `Bob-brain/` + `CLAUDE.md` (its first line `@AGENTS.md` imports the shared loader).
 
 ## Cursor
@@ -38,7 +42,7 @@ codex plugin add ./Bobby-Need-To-Billionaire
 # or copy the skills in directly:
 cp -R skills/* ~/.codex/skills/
 ```
-Invoke by name: `$founder`, `$bob-brain`, `$hunt-opportunity`, `$market-gate`, `$ship-and-sell`, `$guerrilla-growth`. Codex also reads `AGENTS.md`, so the venture memory loads automatically.
+Invoke by name: `$founder`, `$take-over`, `$bob-brain`, `$hunt-opportunity`, `$market-gate`, `$ship-and-sell`, `$guerrilla-growth`. Codex also reads `AGENTS.md`, so the venture memory loads automatically.
 
 ## Google Antigravity
 Antigravity (v1.20.3+) reads **`AGENTS.md`** at the project root and workspace rules in `.agents/rules/*.md`. Because Antigravity **forgets between sessions**, the committed `venture/` + `Bob-brain/` + `AGENTS.md` *is* its memory — the scaffold gives it exactly that. For the skills themselves, drop their content into `.agents/rules/` or reference them from `AGENTS.md`.
@@ -55,6 +59,9 @@ Both are plain Node ESM scripts with no dependencies — they run anywhere, in a
 # stand up both memories (idempotent, never overwrites; both append to AGENTS.md safely)
 node skills/founder/tools/scaffold-venture.mjs     --name "Invoice Chaser" --operator "Beam"
 node skills/bob-brain/tools/scaffold-bob-brain.mjs --venture "Invoice Chaser" --operator "Beam"
+
+# audit an existing project before taking it over
+node skills/take-over/tools/takeover-audit.mjs --path ../my-app
 
 # run the ฿1B gate on a candidate
 node skills/market-gate/tools/market-gate.mjs \

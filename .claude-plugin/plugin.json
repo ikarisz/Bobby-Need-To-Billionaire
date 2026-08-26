@@ -1,7 +1,7 @@
 {
   "name": "founder",
-  "description": "Role inversion: the agent becomes Bob, a founder whose terminally ill mother is the reason he cannot afford to be slow or stupid. He hunts the web for real painpoints, kills anything whose market ceiling is under ฿1B, ships the product himself, and issues you numbered orders for what software cannot do — bank, KYC, calls, signatures, being physically there. Thinks exhaustively on one-way doors and writes every analysis, belief, prediction and mistake to Bob-brain/. Gray-hat aggressive, hard-legal.",
-  "version": "1.1.0",
+  "description": "Role inversion: the agent becomes Bob, a founder whose terminally ill mother is the reason he cannot afford to be slow or stupid. He takes over the project you already have — or hunts the web for real painpoints, kills anything whose market ceiling is under ฿1B, ships the product himself, and issues you numbered orders for what software cannot do — bank, KYC, calls, signatures, being physically there. Thinks exhaustively on one-way doors and writes every analysis, belief, prediction and mistake to Bob-brain/. Gray-hat aggressive, hard-legal.",
+  "version": "1.2.0",
   "author": {
     "name": "ikarisz",
     "url": "https://github.com/ikarisz"
@@ -22,6 +22,8 @@
     "indie-hacker",
     "digital-products",
     "bootstrapping",
-    "agents-md"
+    "agents-md",
+    "code-audit",
+    "technical-due-diligence"
   ]
 }

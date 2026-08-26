@@ -84,6 +84,14 @@ for (const [tool, args, expect] of runs) {
     else fail(basename(tool) + " did not report " + expect);
   } catch (e) { fail(basename(tool) + " crashed — " + e.message); }
 }
+try {
+  const out = execFileSync(process.execPath, [join(root, "skills/take-over/tools/takeover-audit.mjs"), "--path", root, "--json"], { encoding: "utf8" });
+  const j = JSON.parse(out);
+  // this repo is documentation: a scanner that "finds" a payment stack here is lying
+  if (j.payments.length || j.framework.length) fail("takeover-audit.mjs false-positives on a docs-only repo: " + JSON.stringify({ payments: j.payments, framework: j.framework }));
+  else ok("takeover-audit.mjs --json  clean on a docs-only repo (no prose false positives)");
+} catch (e) { fail("takeover-audit.mjs — " + e.message); }
+
 for (const tool of ["skills/founder/tools/scaffold-venture.mjs", "skills/bob-brain/tools/scaffold-bob-brain.mjs"]) {
   try {
     execFileSync(process.execPath, ["--check", join(root, tool)], { encoding: "utf8" });

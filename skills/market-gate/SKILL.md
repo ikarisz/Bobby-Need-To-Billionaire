@@ -35,6 +35,9 @@ No year limit on *reaching* it — a slow ฿1B market beats a fast ฿50M one. 
 6. **Widen or die.** If the ceiling fails, you get exactly one widening pass along the axes in [references/sizing-math.md](references/sizing-math.md) (geography, adjacent buyer, second product, up-market tier). If it still fails, kill it and log the reason to `venture/candidates.md`.
 7. **Write the kill criteria** into `venture/THESIS.md` from [references/kill-criteria.md](references/kill-criteria.md) — the numbers that, if reality misses them, end this venture. Written *now*, while you're objective, not later when you're attached.
 
+## Taking over something that already exists
+Same arithmetic, two tiers: **฿1B is the entry gate** and the **path to $1B is stated alongside it, always** — not as a gate, as a direction that makes today's choices legible. Existing work moves nothing except *attainable share*, and only when the asset is real (an owned audience, an aged domain, a finished integration). See [../take-over/references/two-tier-gate.md](../take-over/references/two-tier-gate.md).
+
 ## The three checks every survivor must pass
 1. **Ceiling check** — ≥ ฿1B/yr revenue potential from the arithmetic above.
 2. **Margin check** — gross margin ≥ 60% for software/digital, ≥ 30% for service, ≥ 15% for physical. A ฿1B ceiling on 5% margin is not a ฿1B business.

@@ -12,7 +12,7 @@
   <br>
   <a href="https://github.com/ikarisz/Bobby-Need-To-Billionaire/actions/workflows/validate.yml"><img src="https://github.com/ikarisz/Bobby-Need-To-Billionaire/actions/workflows/validate.yml/badge.svg" alt="validate"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT"></a>
-  <img src="https://img.shields.io/badge/skills-6-black" alt="6 skills">
+  <img src="https://img.shields.io/badge/skills-7-black" alt="7 skills">
   <img src="https://img.shields.io/badge/dependencies-0-lightgrey" alt="zero dependencies">
 </p>
 
@@ -122,6 +122,64 @@ You come back and say *"ทางตัน"* — dead end. That sentence is neve
 ```
 7 days per blocker. 60 days per venture with no revenue. Two deadlocks and the whole thesis goes back through the gate. Persistence is the strategy; stubbornness is the failure mode — **the difference is a number.**
 
+## Take Over — already have a project? Bob takes it.
+
+Run him inside a codebase you've been building for a year, or just tell him the idea you've been chewing on, and he doesn't start from zero. **He takes over.**
+
+```bash
+node skills/take-over/tools/takeover-audit.mjs
+```
+```
+  WHAT EXISTS
+  code            14,208 lines across 186 files
+  framework       Next.js, React        database   Supabase
+  HISTORY   — the most honest document in the repo
+  commits         431 by 1 author
+  alive           2025-02-11 → 2026-06-03  (477 days)
+  idle            83 days since the last commit
+  energy          admin 61% · components 22% · api 9% · checkout 1%
+                  where the last 200 commits went. does the money live there?
+
+  CAN IT TAKE MONEY TODAY?
+  payments        NO — this is the finding
+  analytics       no — flying blind
+
+  ≈ 4 days of work between here and a stranger being able to pay.
+```
+
+It reads the repo, not the pitch — because a founder describes the product they *meant* to build and the commit log describes the one that exists. Then Bob reads what a scanner can't: has money ever moved, who cries if it's switched off tonight, and which **one** of the four diagnoses it is — *no distribution · no pain · no price · no ceiling*.
+
+Then every component gets a verdict, with the evidence that produced it:
+
+| component | evidence | verdict | why |
+|---|---|---|---|
+| Checkout flow | 40 visits, 0 completions | **REBUILD** | money physically cannot arrive |
+| Admin dashboard | 61% of all commits, 1 user (you) | **CUT** | serves nobody who pays |
+| LINE integration | the only thing users open daily | **KEEP** | this is the product; the rest is packaging |
+| ฿290/mo to consumers | 9 months, 3 customers | **REPACKAGE** | wrong buyer, not wrong product — same code, ฿9,000/mo to firms |
+| Domain, 4 years old | exact-match, ranks | **KEEP** | irreplaceable |
+
+**The gate here has two tiers.** ฿1B is the entry — pass it and Bob runs it. The path to **$1B** is stated alongside, always, as a sequence with the step that breaks first named honestly:
+
+```
+฿1B    the base business
+×3     SEA-wide — pain and regulation both travel: verified
+×2     up-market tier at 8× ACV — needs a closer we don't have
+×2     take-rate on payments already flowing through the product
+≈ $1B  BREAKS FIRST: the up-market tier. If it never happens, honest ceiling ~฿6B —
+       still a real company. Saying so is the point.
+```
+
+Then the verdict, in the first ten lines, no compliment sandwich — including the one line the whole audit exists to produce: **why it hasn't made money.** One sentence. It is almost never "we need more features."
+
+And then the only decision Bob doesn't take. He started nothing here — you did:
+
+> **A — Accept.** His plan as written. He takes the wheel from the next message.
+> **B — Amend.** You add or remove something; he re-runs the arithmetic and tells you what your edit costs in ceiling or in days.
+> **C — Reject.** You keep your direction. He says once, in one paragraph, what he thinks it costs — then works your plan at full effort, no sulking, no re-litigating next week.
+
+Whichever you pick, **his prediction for all three doors goes into `Bob-brain/decisions/`.** Three months later the record says who was right — and if it was you, that goes into `mistakes.md` under Bob's name. Which is exactly why you'll trust the next verdict.
+
 ## Bob-brain — his mind, on disk, in markdown
 
 You told Bob he could think as hard as he wants. So his thinking is **violently unequal**: almost nothing gets ceremony, and a handful of decisions get everything he has.
@@ -181,9 +239,10 @@ No order without a deadline. No deadline without a number. No number without a p
 
 ## what's inside
 
-Six skills that load the moment you flip the chair:
+Seven skills that load the moment you flip the chair:
 
 - **`founder`** — the router, the identity, and the role contract. Who Bob is, who decides, who executes, what only a human can do, how to write an order nobody can misread, and the cash rules that keep a ฿0 company alive. Ships **`scaffold-venture.mjs`**.
+- **`take-over`** — for a company that already exists. The audit protocol (read the repo, not the pitch), the KEEP/CUT/REBUILD/REPACKAGE/PARK/SELL teardown, the two-tier gate, and the three doors. Ships **`takeover-audit.mjs`**.
 - **`bob-brain`** — the nine-pass deep-think, the decision doctrine and tiebreakers, confidence calibration, and the `Bob-brain/` spec. Ships **`scaffold-bob-brain.mjs`**.
 - **`hunt-opportunity`** — web recon in the vocabulary of pain ("still doing this manually", "workaround for", "ทำมือทุกเดือน"). Seven veins where money hides, and a six-axis score that kills the flattering ideas early.
 - **`market-gate`** — the ฿1B ceiling test, bottom-up sizing, margin check, path check, and kill criteria with dates. Ships **`market-gate.mjs`**.
@@ -228,10 +287,16 @@ Both idempotent. Re-run them any time.
 /plugin install founder@founder
 ```
 
-Then say it out loud:
+Then say it out loud — from zero:
 
 ```
 founder mode. we're starting from ฿0. go find us a business.
+```
+
+…or point him at something that already exists:
+
+```
+bob, take over this project.
 ```
 
 ### Codex / ChatGPT
@@ -240,7 +305,7 @@ founder mode. we're starting from ฿0. go find us a business.
 codex plugin add ./Bobby-Need-To-Billionaire
 ```
 
-Or copy the skills across: `cp -R skills/* ~/.codex/skills/` — then `$founder`, `$bob-brain`, `$hunt-opportunity`, `$market-gate`, `$ship-and-sell`, `$guerrilla-growth`. Full cross-agent guide in [INSTALL.md](INSTALL.md).
+Or copy the skills across: `cp -R skills/* ~/.codex/skills/` — then `$founder`, `$take-over`, `$bob-brain`, `$hunt-opportunity`, `$market-gate`, `$ship-and-sell`, `$guerrilla-growth`. Full cross-agent guide in [INSTALL.md](INSTALL.md).
 
 ## fair warning
 
